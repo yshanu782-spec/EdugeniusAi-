@@ -1,0 +1,6 @@
+{
+  "name": "EduGenius AI",
+  "description": "Learn Smarter. Understand Faster. Achieve More. AI study handbooks, YouTube lecture analyzer, mind maps, quick quizzes, AI tutor, doubt solver, exam tracker & study planner.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

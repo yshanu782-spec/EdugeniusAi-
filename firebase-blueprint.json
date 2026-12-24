@@ -1,0 +1,183 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated student profile storing display name, email, mobile number, and target exam.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "fullName": { "type": "string", "description": "Student full name." },
+        "email": { "type": "string", "description": "Student email address." },
+        "phoneNumber": { "type": "string", "description": "Student mobile number." },
+        "targetExam": { "type": "string", "description": "Primary target exam." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "fullName", "email", "phoneNumber", "targetExam", "createdAt", "updatedAt"]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Structured bilingual study handbook generated from a YouTube lecture or study text.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Title of the study handbook." },
+        "subject": { "type": "string", "description": "Subject or topic category." },
+        "examTag": { "type": "string", "description": "Target exam label." },
+        "language": { "type": "string", "enum": ["EN", "HI"], "description": "Language of the generated study notes." },
+        "style": { "type": "string", "enum": ["HANDBOOK", "QUICK", "DEEP"], "description": "Note generation format style." },
+        "sourceUrl": { "type": "string", "description": "Optional YouTube or reference URL." },
+        "sourceChannel": { "type": "string", "description": "Optional YouTube channel or author name." },
+        "thumbnailUrl": { "type": "string", "description": "Optional YouTube video thumbnail URL." },
+        "summary": { "type": "string", "description": "Concise executive overview of the lecture." },
+        "sections": { "type": "array", "description": "Topic-wise structured sections." },
+        "flashcards": { "type": "array", "description": "Quick recall practice questions and answers." },
+        "readMinutes": { "type": "integer", "description": "Estimated reading time in minutes." },
+        "bookmarked": { "type": "boolean", "description": "Whether the handbook is bookmarked." },
+        "revised": { "type": "boolean", "description": "Whether the user has marked this handbook as revised." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId", "title", "subject", "examTag", "language", "style",
+        "sourceUrl", "sourceChannel", "thumbnailUrl", "summary",
+        "sections", "flashcards", "readMinutes", "bookmarked",
+        "revised", "createdAt", "updatedAt"
+      ]
+    },
+    "DoubtMessage": {
+      "title": "DoubtMessage",
+      "description": "Interactive AI doubt-solving chat turn linked to a specific study handbook.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["user", "model"], "description": "Message author role." },
+        "text": { "type": "string", "description": "Text content of the question or AI answer." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["role", "text", "createdAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Completed Quick Quiz attempt score linked to a study handbook.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "noteId": { "type": "string", "description": "Handbook ID." },
+        "noteTitle": { "type": "string", "description": "Handbook title." },
+        "totalQuestions": { "type": "integer", "description": "Total MCQs attempted." },
+        "correctCount": { "type": "integer", "description": "Correctly answered count." },
+        "rating": { "type": "string", "enum": ["EXCELLENT", "GOOD", "NEEDS_PRACTICE"], "description": "Performance tier." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "noteId", "noteTitle", "totalQuestions", "correctCount", "rating", "createdAt"]
+    },
+    "StudyTask": {
+      "title": "StudyTask",
+      "description": "Daily study planner task owned by the authenticated student.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Task title." },
+        "subject": { "type": "string", "description": "Subject category." },
+        "dueLabel": { "type": "string", "description": "Short target label such as Today or Tomorrow." },
+        "priority": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW"], "description": "Task priority." },
+        "done": { "type": "boolean", "description": "Whether the task is completed." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "subject", "dueLabel", "priority", "done", "createdAt", "updatedAt"]
+    },
+    "ExamGoal": {
+      "title": "ExamGoal",
+      "description": "User-configured target exam goal and countdown date.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "examName": { "type": "string", "description": "Exam name chosen by the student." },
+        "examDateMillis": { "type": "integer", "description": "Target exam date in epoch milliseconds." },
+        "targetScore": { "type": "string", "description": "Optional target score or rank goal." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "examName", "examDateMillis", "targetScore", "createdAt", "updatedAt"]
+    },
+    "TutorMessage": {
+      "title": "TutorMessage",
+      "description": "Standalone AI Tutor, Doubt Solver, or Homework Helper chat turn.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["user", "model"], "description": "Author role." },
+        "mode": { "type": "string", "enum": ["TUTOR", "DOUBT", "HOMEWORK"], "description": "AI tutor mode." },
+        "text": { "type": "string", "description": "Message text content." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["role", "mode", "text", "createdAt"]
+    },
+    "UsageQuota": {
+      "title": "UsageQuota",
+      "description": "Monthly Free-plan AI usage counters per student.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "periodMonth": { "type": "string", "description": "Period identifier such as 2026_12." },
+        "aiRequestsCount": { "type": "integer", "description": "Total AI requests in this period." },
+        "notesGenerated": { "type": "integer", "description": "Study handbooks generated in this period." },
+        "quizzesGenerated": { "type": "integer", "description": "Quick quizzes generated in this period." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "periodMonth", "aiRequestsCount", "notesGenerated", "quizzesGenerated", "createdAt", "updatedAt"]
+    },
+    "FlashcardState": {
+      "title": "FlashcardState",
+      "description": "Per-card favorite and mastered progress state for a study handbook flashcard.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "cardIndex": { "type": "integer", "description": "Zero-based index of the flashcard within the note." },
+        "favorite": { "type": "boolean", "description": "Whether the student marked this card as favorite." },
+        "mastered": { "type": "boolean", "description": "Whether the student mastered this card." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "cardIndex", "favorite", "mastered", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/profile/{docId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile (name, email, mobile number, target exam) isolated to owner."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNote" },
+      "description": "Private collection of structured study handbooks owned by the authenticated user."
+    },
+    "/users/{userId}/notes/{noteId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/DoubtMessage" },
+      "description": "Private doubt-assistant conversation messages scoped to a specific study handbook."
+    },
+    "/users/{userId}/notes/{noteId}/flashcardStates/{cardKey}": {
+      "schema": { "$ref": "#/entities/FlashcardState" },
+      "description": "Private per-card flashcard favorite and mastered tracking under a specific handbook."
+    },
+    "/users/{userId}/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Private quiz score history for the authenticated user."
+    },
+    "/users/{userId}/studyTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/StudyTask" },
+      "description": "Private daily study planner tasks owned by the authenticated user."
+    },
+    "/users/{userId}/examGoals/{goalId}": {
+      "schema": { "$ref": "#/entities/ExamGoal" },
+      "description": "Private user-configured target exam goals and countdown dates."
+    },
+    "/users/{userId}/tutorMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/TutorMessage" },
+      "description": "Private standalone AI Tutor, Doubt Solver, and Homework Helper conversation history."
+    },
+    "/users/{userId}/usage/{periodId}": {
+      "schema": { "$ref": "#/entities/UsageQuota" },
+      "description": "Private monthly AI usage counters scoped to the authenticated user."
+    }
+  }
+}
